@@ -42,12 +42,20 @@ while (flag) {
             const word5 = input('the word: ')
             const role5 = input('your role: ')
             const all = generateGreeting(name5, lang5)
-                        .then(() => average(numbers5))
-                        .then(() => transformWord(word5))
-                        .then(() => del(role5))
+                        .then(res1 => {
+                            console.log(res1);
+                            return average(numbers5);
+                        })
+                        .then(res2 => {
+                            console.log(res2);
+                            return transformWord(word5);
+                        })
+                        .then(res3 => {
+                            console.log(res3);
+                            return del(role5);
+                        })
                         
             console.log(await all);
-    
             break;
         case '6':
             const name6 = input('your name: ')
@@ -60,12 +68,15 @@ while (flag) {
             }
             const word6 = input('the word: ')
             const role6 = input('your role: ')
-            const [fun1, fun2, fun3, fun4] = await Promise.all([
-                generateGreeting(name6, lang6).then(res=>{console.log(res)}),
-                average(numbers6).then(res=>{console.log(res)}),
-                transformWord(word6).then(res=>{console.log(res)}),
-                del(role6).then(res=>{console.log(res)})
-            ])
+            const results = await Promise.all([
+                                generateGreeting(name6, lang6),
+                                average(numbers6),
+                                transformWord(word6),
+                                del(role6)
+                            ]);
+
+            results.forEach(res => console.log(res));
+
             
             break;
         case '7':
